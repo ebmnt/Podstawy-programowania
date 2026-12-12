@@ -1,24 +1,51 @@
-//https://www.codewars.com/kata/529eef7a9194e0cbc1000255/train/cpp
+//https://www.codewars.com/kata/56abc5e63c91630882000057
 
-#include <string>
-#include <algorithm>
-#include <cctype>
 using namespace std;
 
-bool isAnagram(string test, string original)
+long long szukaj(long long n, long long liczba,
+                 long long potega, int maska)
 {
-    for (int i = 0; i < test.size(); i++)
+    if (liczba * potega + potega - 1 <= n)
+        return -1;
+
+    if (potega == 1)
     {
-        test[i] = tolower(test[i]);
+        if (liczba % 2 == 1 && liczba % 3 == 0)
+            return liczba;
+
+        return -1;
     }
 
-    for (int i = 0; i < original.size(); i++)
+    for (int c = (liczba == 0 ? 1 : 0); c <= 9; c++)
     {
-        original[i] = tolower(original[i]);
+        if (maska & (1 << c))
+            continue;
+
+        if (potega == 10 && c % 2 == 0)
+            continue;
+
+        long long wynik = szukaj(
+            n, liczba * 10 + c,
+            potega / 10, maska | (1 << c)
+        );
+
+        if (wynik != -1)
+            return wynik;
     }
 
-    sort(test.begin(), test.end());
-    sort(original.begin(), original.end());
+    return -1;
+}
 
-    return test == original;
+long long nextNumb(long long n)
+{
+    for (long long potega = 10;
+         potega <= 10000000000LL; potega *= 10)
+    {
+        long long wynik = szukaj(n, 0, potega, 0);
+
+        if (wynik != -1)
+            return wynik;
+    }
+
+    return -1;
 }
