@@ -1,28 +1,24 @@
+//https://www.codewars.com/kata/529eef7a9194e0cbc1000255/train/cpp
 
-//https://www.codewars.com/kata/580a4734d6df748060000045
 #include <string>
-#include <vector>
+#include <algorithm>
+#include <cctype>
 using namespace std;
 
-string is_sorted_and_how(vector<int> array)
+bool isAnagram(string test, string original)
 {
-    bool rosnaco = true;
-    bool malejaco = true;
-
-    for (int i = 1; i < array.size(); i++)
+    for (int i = 0; i < test.size(); i++)
     {
-        if (array[i] < array[i - 1])
-            rosnaco = false;
-
-        if (array[i] > array[i - 1])
-            malejaco = false;
+        test[i] = tolower(test[i]);
     }
 
-    if (rosnaco)
-        return "yes, ascending";
+    for (int i = 0; i < original.size(); i++)
+    {
+        original[i] = tolower(original[i]);
+    }
 
-    if (malejaco)
-        return "yes, descending";
+    sort(test.begin(), test.end());
+    sort(original.begin(), original.end());
 
-    return "no";
+    return test == original;
 }
